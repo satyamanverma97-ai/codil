@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d18"><title>CODIL — Love, Connection & Safety</title>
+<style>
+:root{--bg:#100d18;--panel:#1b1625;--panel2:#241c31;--pink:#ff6fae;--text:#fff7fb;--muted:#b9aabd;--line:#392c46}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#42203d 0,transparent 32%),var(--bg);color:var(--text);font-family:system-ui,sans-serif;min-height:100vh}
+header,main{max-width:760px;margin:auto}header{padding:22px 18px 14px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:27px;font-weight:900;letter-spacing:3px}.brand span{color:var(--pink)}.tag{font-size:11px;color:var(--muted);letter-spacing:1.5px}
+main{padding:8px 16px 36px}.panel,.hero,.chat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:15px}.hero{background:linear-gradient(135deg,#2b1b35,#1a1523);padding:25px}.eyebrow{color:#ff9ac7;font-size:12px;font-weight:800;letter-spacing:1.5px}.hero h1{font-size:30px;line-height:1.15;margin:10px 0}.muted,small{color:var(--muted)}p{line-height:1.55}.hidden{display:none!important}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:13px 15px;font-weight:750}.primary{background:var(--pink);color:#26111d}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.full{width:100%;margin:6px 0}.field{width:100%;background:#120f19;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;margin:6px 0 10px}.status{font-size:13px;color:#ffb6d3;min-height:20px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:14px;color:var(--text);text-align:left}.tile b{display:block;margin:7px 0 3px}.chat{padding:0;overflow:hidden}.chathead{padding:14px;border-bottom:1px solid var(--line)}.messages{padding:14px;min-height:180px;max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:10px}.msg{padding:11px 13px;border-radius:14px;max-width:90%;font-size:14px;line-height:1.5;white-space:pre-wrap}.bot{background:var(--panel2);align-self:flex-start}.user{background:#713b65;align-self:flex-end}.sendrow{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.sendrow input{flex:1;min-width:0;margin:0}.note{border:1px solid #5b3c52;background:#211724;padding:13px;border-radius:14px;font-size:12px;color:#d8c8d6;line-height:1.55}.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}.tiny{font-size:11px;color:var(--muted)}footer{text-align:center;color:#806f88;font-size:11px;padding:22px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">CO<span>D</span>IL</div><div class="tag">LOVE · CONNECTION · SAFETY</div></div><div style="font-size:25px;color:#ff8dbd">♡</div></header>
+<main>
+<section id="login" class="panel">
+ <div class="eyebrow">WELCOME TO CODIL</div><h2>Sign in to continue</h2>
+ <p class="muted">Use Google or your mobile number. Only sign in on a device you trust.</p>
+ <button id="googleBtn" class="primary full">Continue with Google</button>
+ <div style="text-align:center;color:var(--muted);padding:7px">OR</div>
+ <label for="phone">Mobile number with country code</label>
+ <input id="phone" class="field" type="tel" placeholder="+91 9876543210" autocomplete="tel">
+ <div id="recaptcha-container"></div>
+ <button id="sendOtpBtn" class="secondary full">Send OTP</button>
+ <div id="otpArea" class="hidden"><label for="otp">Enter the SMS OTP</label><input id="otp" class="field" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit OTP"><button id="verifyOtpBtn" class="primary full">Verify OTP</button></div>
+ <div id="loginStatus" class="status" role="status"></div>
+ <p class="tiny">Phone sign-in uses Google's reCAPTCHA check. SMS availability and limits depend on Firebase settings.</p>
+</section>
+<section id="app" class="hidden">
+ <div class="toprow"><div><div class="eyebrow">YOUR SPACE</div><h2 style="margin:5px 0">Hi, welcome to CODIL ♡</h2><div id="userInfo" class="tiny"></div></div><button id="logoutBtn" class="secondary">Sign out</button></div>
+ <section class="hero"><div class="eyebrow">LOVE · CONNECTION · SAFETY</div><h1>Understand feelings.<br>Respect boundaries.</h1><p class="muted">Practical guidance for crushes, friendship and healthy relationships.</p></section>
+ <h3>Explore CODIL</h3>
+ <div class="grid">
+  <button class="tile" data-q="How can I start a respectful conversation with my crush?"><span>💬</span><b>Crush se baat</b><small>Start a conversation</small></button>
+  <button class="tile" data-q="How can I show genuine interest without pressuring someone?"><span>💗</span><b>Impress respectfully</b><small>Confidence and kindness</small></button>
+  <button class="tile" data-q="How can I tell if someone may be interested, without assuming?"><span>🫶</span><b>Feelings samjho</b><small>Interest and boundaries</small></button>
+  <button class="tile" data-q="How can I stay safe in an online relationship?"><span>🛡️</span><b>Online safety</b><small>Privacy and red flags</small></button>
+ </div>
+ <section class="chat" style="margin-top:20px"><div class="chathead"><b>♡ CODIL Guide</b><div class="tiny">Starter guidance · not live AI yet</div></div><div id="messages" class="messages"><div class="msg bot">Hi! Ask a relationship question. I can offer general, respectful starter guidance.</div></div><div class="sendrow"><input id="question" class="field" placeholder="Type your question..." maxlength="500"><button id="sendBtn" class="primary">Send</button></div></section>
+ <div class="note"><b>Safety first:</b> Respect a “no”. Never pressure, threaten or manipulate anyone. Don't share passwords, OTPs, home address or private photos. If someone pressures or threatens you, tell a trusted adult. Don't use CODIL for emergencies.</div>
+</section>
+</main><footer>CODIL · Understand feelings. Respect boundaries. Stay safe.</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBr4z7hxmVLepIKKz0EDMCfFjV9l8s250g",
+ authDomain: "codil-4388d.firebaseapp.com",
+ projectId: "codil-4388d",
+ storageBucket: "codil-4388d.firebasestorage.app",
+ messagingSenderId: "326869950062",
+ appId: "1:326869950062:web:4c52b55c6087110522d07f",
+ measurementId: "G-DXJ1ZENGP5"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const $ = id => document.getElementById(id);
+let confirmation = null, verifier = null;
+function status(message){$("loginStatus").textContent=message}
+$("googleBtn").addEventListener("click", async()=>{
+ status("Opening Google sign-in…");
+ try { await signInWithPopup(auth,new GoogleAuthProvider()); }
+ catch(e){status(friendly(e));}
+});
+$("sendOtpBtn").addEventListener("click", async()=>{
+ const phone=$("phone").value.trim();
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){status("Enter a valid number with country code, e.g. +91XXXXXXXXXX.");return;}
+ status("Preparing secure verification…");
+ try{
+  if(!verifier) verifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
+  await verifier.render();
+  confirmation=await signInWithPhoneNumber(auth,phone,verifier);
+  $("otpArea").classList.remove("hidden");status("OTP sent if the number is eligible. Check your SMS.");
+ }catch(e){status(friendly(e));if(verifier){try{await verifier.clear()}catch{} verifier=null;}}
+});
+$("verifyOtpBtn").addEventListener("click",async()=>{
+ const code=$("otp").value.trim();
+ if(!/^\d{6}$/.test(code)){status("Enter the 6-digit OTP.");return;}
+ try{await confirmation.confirm(code);status("");}
+ catch(e){status(friendly(e));}
+});
+$("logoutBtn").addEventListener("click",()=>signOut(auth).catch(e=>alert(friendly(e))));
+onAuthStateChanged(auth,user=>{
+ $("login").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);
+ if(user)$("userInfo").textContent=user.displayName||user.phoneNumber||user.email||"Signed in";
+});
+function friendly(e){
+ const m=e?.code||"";
+ if(m.includes("unauthorized-domain"))return "This website domain is not authorized yet. Add its exact domain in Firebase Authentication → Settings → Authorized domains.";
+ if(m.includes("popup-blocked"))return "Popup blocked. Allow popups for this site and try again.";
+ if(m.includes("too-many-requests"))return "Too many attempts. Wait before trying again.";
+ if(m.includes("invalid-phone-number"))return "That phone number format is invalid. Use +countrycode followed by the number.";
+ if(m.includes("quota-exceeded"))return "Firebase SMS quota reached. Try later.";
+ if(m.includes("captcha"))return "reCAPTCHA could not verify. Reload the page and try again.";
+ return "Sign-in failed: "+(e?.message||"Please check Firebase settings and try again.");
+}
+const messages=$("messages");
+function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight;}
+function answer(q){
+ const s=q.toLowerCase();
+ if(/blackmail|threat|private photo|nude|otp|password|address|pressure/.test(s))return "This may be a safety issue. Don't share passwords, OTPs, your location or private photos. If someone pressures or blackmails you, save evidence and tell a trusted adult. You deserve help.";
+ if(/start|conversation|message|crush|chat/.test(s))return "Keep it simple and natural. You could say: “Hey, how did you find today's class/project?” Listen to their answer, don't send repeated messages, and give them space if they don't respond.";
+ if(/impress|like|pasand/.test(s))return "Be genuine, kind and interested in what they say. Don't pretend to be someone else or use tricks. Attraction can't be forced, and their comfort matters as much as yours.";
+ if(/interested|signal|feelings/.test(s))return "One sign can't prove someone's feelings. Notice whether conversation is mutual and comfortable. If appropriate, ask respectfully instead of guessing—and accept their answer.";
+ if(/reject|no|breakup/.test(s))return "Rejection can feel disappointing. Give yourself time, respect their decision and talk with someone you trust. Your worth isn't decided by one person's answer.";
+ if(/online|safe|scam|meet/.test(s))return "Keep personal details private. Never share passwords, OTPs or intimate images. Be cautious of money requests, secrecy or pressure. Tell a trusted adult before meeting someone you first met online.";
+ return "Can you share a little more context—what happened, and what would you like to do next? I'll suggest a respectful and safe option. Both people's consent matters.";
+}
+function send(){const q=$("question").value.trim();if(!q)return;add(q,"user");$("question").value="";setTimeout(()=>add(answer(q),"bot"),200);}
+$("sendBtn").addEventListener("click",send);$("question").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{$("question").value=b.dataset.q;send()}));
+</script>
+</body></html>
